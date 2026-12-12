@@ -18,7 +18,7 @@ const projects = [
     links: [
       {
         label: "Download Android App",
-        url: "https://expo.dev/artifacts/eas/i4DCQjC9vnYgtwmiDSYo3FxB4P76E-W0I_u5PU_68cY.apk",
+        url: "https://github.com/Olumide-0/portfolio/releases/download/africredit-v1/africredit.apk",
       },
     ],
     image: "/projects/africredit.png",
