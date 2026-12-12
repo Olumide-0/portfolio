@@ -10,39 +10,52 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
 // To add a project, add one entry here and put its screenshot in public/projects.
+// Each entry in "links" becomes a button, so a project can have more than one.
 const projects = [
+  {
+    title: "Africredit",
+    category: "Small-business Loan App",
+    links: [
+      {
+        label: "Download Android App",
+        url: "https://expo.dev/artifacts/eas/i4DCQjC9vnYgtwmiDSYo3FxB4P76E-W0I_u5PU_68cY.apk",
+      },
+    ],
+    image: "/projects/africredit.png",
+    description: "A mobile loan app for small businesses in Nigeria, with identity checks, loan applications and repayments. Demo version with sample data.",
+  },
   {
     title: "Lunexa",
     category: "Sportswear E-commerce Store",
-    url: "https://lunexa-coral.vercel.app",
+    links: [{ label: "View Live Site", url: "https://lunexa-coral.vercel.app" }],
     image: "/projects/lunexa.png",
     description: "A full-stack sportswear store with search, filters, a wishlist, checkout and an admin dashboard.",
   },
   {
     title: "Digicon",
     category: "Gadget E-commerce Store",
-    url: "https://digicon-lac.vercel.app",
+    links: [{ label: "View Live Site", url: "https://digicon-lac.vercel.app" }],
     image: "/projects/digicon.png",
     description: "A gadget store with live search, cart, verified payments and a role-based admin panel.",
   },
   {
     title: "FreshMart",
     category: "Online Grocery Store",
-    url: "https://freshmart-store-rho.vercel.app",
+    links: [{ label: "View Live Site", url: "https://freshmart-store-rho.vercel.app" }],
     image: "/projects/freshmart.png",
     description: "A grocery store with passwordless login, Paystack checkout and an admin dashboard.",
   },
   {
     title: "Nigeria Railway Commission (NRC)",
     category: "Rail Transport",
-    url: "https://nrc-gray.vercel.app",
+    links: [{ label: "View Live Site", url: "https://nrc-gray.vercel.app" }],
     image: "/projects/nrc.png",
     description: "Responsive rail transport pages with interactive components and API integration.",
   },
   {
     title: "BetaHouse",
     category: "Real Estate",
-    url: "https://betahouse-nu.vercel.app",
+    links: [{ label: "View Live Site", url: "https://betahouse-nu.vercel.app" }],
     image: "/projects/betahouse.png",
     description: "A real estate site for browsing properties by location, type and number of bedrooms.",
   },
@@ -305,7 +318,7 @@ export default function ProjectShowcase() {
       >
         {projects.map((item, i) => (
           <button
-            key={item.url}
+            key={item.title}
             data-card
             type="button"
             onClick={() => (i === active ? goTo(Math.round(state.current.progress) + 1) : show(i))}
@@ -345,34 +358,46 @@ export default function ProjectShowcase() {
       >
         {project.title}
       </h3>
-      <a
+      <div
         data-detail
-        href={project.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-[calc(14*var(--u))] shrink-0 rounded-full bg-[#cdff1f]/60 px-[max(16px,calc(28*var(--u)))] py-[max(8px,calc(10*var(--u)))] text-[max(13px,calc(21*var(--u)))] font-semibold text-black transition-transform hover:-translate-y-0.5 max-md:hidden"
+        className="mt-[calc(14*var(--u))] flex shrink-0 flex-wrap justify-center gap-[max(8px,calc(12*var(--u)))] max-md:hidden"
       >
-        View Live Site
-      </a>
+        {project.links.map((link) => (
+          <a
+            key={link.url}
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-[#cdff1f]/60 px-[max(16px,calc(28*var(--u)))] py-[max(8px,calc(10*var(--u)))] text-[max(13px,calc(21*var(--u)))] font-semibold text-black transition-transform hover:-translate-y-0.5"
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
 
       <ul className="mt-[24px] flex w-full max-w-[440px] flex-col gap-[24px] px-[16px] text-left font-display md:hidden">
         {projects.map((item) => (
-          <li key={item.url} data-item className="rounded-[18px] bg-white p-[12px] shadow-[0_-4px_18px_rgba(0,0,0,0.08)] motion-safe:sticky">
+          <li key={item.title} data-item className="rounded-[18px] bg-white p-[12px] shadow-[0_-4px_18px_rgba(0,0,0,0.08)] motion-safe:sticky">
             <div className="relative aspect-[16/10] overflow-hidden rounded-[12px] bg-[#fde4b8]">
               <Image src={item.image} alt={`${item.title} home page`} fill sizes="(max-width: 767px) 90vw, 1px" className="object-cover object-top" />
             </div>
             <h3 className="mt-[12px] text-[15px] font-semibold leading-tight">{item.title}</h3>
             <p className="mt-[4px] text-[11px] text-[#777]">{item.category}</p>
             <p className="mt-[6px] text-[12px] leading-[1.45] text-[#444]">{item.description}</p>
-            <a
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`View ${item.title} live site`}
-              className="mt-[12px] inline-block rounded-full bg-black px-[14px] py-[8px] text-[11px] text-white"
-            >
-              View Live Site
-            </a>
+            <div className="mt-[12px] flex flex-wrap gap-[8px]">
+              {item.links.map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${link.label}: ${item.title}`}
+                  className="inline-block rounded-full bg-black px-[14px] py-[8px] text-[11px] text-white"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
           </li>
         ))}
       </ul>
