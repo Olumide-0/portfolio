@@ -22,7 +22,7 @@ const projects = [
       },
     ],
     image: "/projects/africredit.png",
-    description: "A mobile loan app for small businesses in Nigeria, with identity checks, loan applications and repayments. Demo version with sample data.",
+    description: "A mobile loan app for small businesses in Nigeria, with identity checks, loan applications and repayments. Built with a cohort team using React Native and Expo.",
   },
   {
     title: "Lunexa",
